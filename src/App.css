@@ -1,38 +1,188 @@
-.App {
+/* ---------------------------------------------
+   Fonts: Playfair Display (headings) + Lora (body)
+------------------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:wght@400;500&display=swap');
+
+/* ---------------------------
+   Global reset & base
+   --------------------------*/
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  background: #fafafa;
+}
+
+body {
+  margin: 0;
+  font-family: 'Lora', serif;
+  color: #333;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------------------------
+   Section & Card
+   --------------------------*/
+.about-section {
+  width: 100%;
+  min-height: 100vh;        /* full viewport height */
+  padding: 40px 0;         /* reduce top space */
+  display: flex;
+  align-items: flex-start; /* allow card to sit near top */
+  justify-content: center;
+  background: #fafafa;     /* soft background like INARA */
+}
+
+/* Keep card centered and comfortable width */
+.about-card {
+  width: 85%;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 48px 48px;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(12, 20, 40, 0.06);
+  overflow: hidden;
+}
+
+/* ---------------------------
+   Headings
+   --------------------------*/
+.about-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 36px;
+  color: #1f1f1f;
+  text-align: center;
+  margin: 6px 0 18px 0;
+  letter-spacing: 0.3px;
+}
+
+/* Founder name uses heading serif too */
+.founder-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+  margin-top: 14px;
+}
+
+/* ---------------------------
+   Paragraphs & text
+   --------------------------*/
+.about-paragraph {
+  max-width: 760px;      /* limit line length for readability */
+  margin: 0 auto 20px;
+  font-size: 18px;
+  line-height: 1.9;
+  color: #444;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* small muted subtitle */
+.text-muted.small {
+  color: #7b7b7b !important;
+  font-size: 14px;
+  margin-top: 6px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* ---------------------------
+   Founder Image
+   --------------------------*/
+.about-founder-img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid #fff;
+  box-shadow: 0 10px 30px rgba(10, 20, 40, 0.12);
+  display: inline-block; /* centers inside .text-center */
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* ---------------------------
+   Feature lists (two columns)
+   --------------------------*/
+.about-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.85;
+  color: #444;
 }
 
-.App-link {
-  color: #61dafb;
+/* soft bullet using pseudo-element */
+.about-list li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 10px;
+}
+.about-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 20px;
+  color: #8b6bc7;    /* soft premium accent */
+  line-height: 1;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* ---------------------------
+   Marquee / gallery images
+   --------------------------*/
+.card-footer {
+  padding: 18px 0 6px 0;
+  border: 0;
+  background: transparent;
 }
+
+.marquee-img {
+  width: 240px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0 16px;
+  box-shadow: 0 10px 24px rgba(10, 20, 40, 0.12);
+  display: inline-block;
+}
+
+/* ensure marquee text heading spacing */
+.about-card > h4 {
+  margin-top: 32px;
+  margin-bottom: 12px;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  color: #333;
+}
+
+/* ---------------------------
+   Responsive adjustments
+   --------------------------*/
+@media (max-width: 1024px) {
+  .about-card { width: 92%; padding: 36px; }
+  .about-title { font-size: 32px; }
+  .about-paragraph { font-size: 17px; line-height: 1.85; }
+  .about-founder-img { width: 200px; height: 200px; }
+  .marquee-img { width: 200px; height: 140px; margin: 0 12px; }
+}
+
+@media (max-width: 768px) {
+  .about-card { width: 95%; padding: 22px; border-radius: 12px; }
+  .about-title { font-size: 26px; margin-bottom: 12px; }
+  .about-paragraph { font-size: 16px; line-height: 1.8; max-width: 100%; padding: 0 6px; }
+  .about-founder-img { width: 150px; height: 150px; border-width: 4px; }
+  .marquee-img { width: 150px; height: 110px; margin: 0 8px; }
+  .about-card .row { margin-left: -8px; margin-right: -8px; } /* Bootstrap row fix */
+  .about-card .col-md-5 { margin-bottom: 14px; }
+}
+
+/* ---------------------------
+   Small visual polish
+   --------------------------*/
+.about-card img { transition: transform 0.25s ease; }
+.about-card img:hover { transform: translateY(-4px); }
+
